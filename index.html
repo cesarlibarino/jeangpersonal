@@ -7,23 +7,23 @@
 <title>Jean Gonçalves | Personal Trainer</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <script>
 tailwind.config = {
 theme: {
 extend: {
-fontFamily:{
-sans:['Plus Jakarta Sans','sans-serif']
-},
-colors:{
-brand:{
-dark:'#070707',
-card:'#111111',
-primary:'#ff6b00'
+colors: {
+brand: {
+bg: '#050505',
+card: '#0d0d0d',
+orange: '#ff6b00',
+soft: '#141414'
 }
+},
+fontFamily:{
+sans:['Inter','sans-serif']
 }
 }
 }
@@ -33,19 +33,15 @@ primary:'#ff6b00'
 <style>
 
 body{
-background:#070707;
+background:#050505;
 overflow-x:hidden;
 }
 
 .grid-bg{
-position:fixed;
-inset:0;
 background-image:
-linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-background-size:42px 42px;
-pointer-events:none;
-opacity:.4;
+linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+background-size:40px 40px;
 }
 
 .glow{
@@ -53,14 +49,14 @@ position:absolute;
 width:500px;
 height:500px;
 border-radius:999px;
-background:rgba(255,107,0,.15);
+background:rgba(255,107,0,.18);
 filter:blur(120px);
 pointer-events:none;
 }
 
 .reveal{
 opacity:0;
-transform:translateY(60px);
+transform:translateY(40px);
 transition:1s ease;
 }
 
@@ -74,50 +70,77 @@ transform:translateY(0);
 color:transparent;
 }
 
+@media(max-width:1024px){
+
+.hero-grid{
+grid-template-columns:1fr !important;
+gap:60px !important;
+}
+
+.hero-title{
+font-size:56px !important;
+line-height:0.95 !important;
+}
+
+.hero-image{
+max-width:520px;
+margin:auto;
+}
+
+}
+
+@media(max-width:640px){
+
+.hero-title{
+font-size:42px !important;
+}
+
+.stats-grid{
+grid-template-columns:1fr 1fr !important;
+}
+
+}
+
 </style>
 
 </head>
 
 <body class="font-sans text-white">
 
-<div class="grid-bg"></div>
-
 <!-- HERO -->
 
-<section class="relative min-h-screen overflow-hidden flex items-center">
+<section class="relative min-h-screen flex items-center overflow-hidden grid-bg">
 
-<div class="glow top-[-180px] left-[-100px]"></div>
+<div class="glow top-[-180px] left-[-120px]"></div>
 
 <div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
 
-<div class="grid lg:grid-cols-2 gap-20 items-center">
+<div class="hero-grid grid lg:grid-cols-[1.05fr_.95fr] gap-20 items-center">
 
 <!-- LEFT -->
 
 <div class="reveal">
 
-<div class="flex items-center gap-4 mb-10">
+<div class="flex items-center gap-4 mb-8">
 
-<div class="w-16 h-[2px] bg-orange-400"></div>
+<div class="w-14 h-[2px] bg-orange-500"></div>
 
-<span class="uppercase tracking-[0.3em] text-sm text-orange-300 font-semibold">
-PERSONAL TRAINER • PERFORMANCE
+<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+Treino • Resultado • Performance
 </span>
 
 </div>
 
-<h1 class="text-5xl md:text-7xl xl:text-[92px] font-black leading-[0.92] tracking-[-0.06em] max-w-[760px]">
+<h1 class="hero-title text-6xl md:text-7xl xl:text-8xl font-black leading-[0.88] tracking-[-0.07em] max-w-5xl">
 
-Transforme seu corpo <br>
-
-<span class="stroke">
-sem viver refém de dietas e treinos impossíveis.
-</span>
+Transforme seu corpo com um método simples, eficiente e sustentável.
 
 </h1>
 
 <p class="text-zinc-400 text-xl leading-relaxed mt-10 max-w-2xl">
-Método de treino com foco em resultado real, constância e evolução sustentável — para quem quer emagrecer, definir e construir um físico forte na prática.
+
+Treinos inteligentes, acompanhamento próximo e estratégias práticas para conquistar resultados reais sem depender de protocolos impossíveis.
+
 </p>
 
 <div class="flex flex-wrap gap-5 mt-12">
@@ -126,49 +149,61 @@ Método de treino com foco em resultado real, constância e evolução sustentá
 href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
 class="bg-orange-500 hover:bg-orange-400 transition-all duration-300 text-white px-10 py-5 rounded-2xl font-black text-lg shadow-[0_20px_60px_rgba(255,107,0,.35)]"
 >
-QUERO COMEÇAR
+QUERO COMEÇAR AGORA
 </a>
 
 </div>
 
 <!-- STATS -->
 
-<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 max-w-3xl">
+<div class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-5 mt-16">
 
 <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-<h3 class="text-3xl lg:text-4xl font-black leading-none">
+
+<h3 class="text-4xl font-black">
 100%
 </h3>
-<p class="text-zinc-500 text-[11px] uppercase tracking-[0.2em] mt-3 leading-relaxed">
-PERSONALIZADO
+
+<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
+Personalizado
 </p>
+
 </div>
 
 <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-<h3 class="text-3xl lg:text-4xl font-black leading-none">
-ONLINE
+
+<h3 class="text-4xl font-black">
+Online
 </h3>
-<p class="text-zinc-500 text-[11px] uppercase tracking-[0.2em] mt-3 leading-relaxed">
-E PRESENCIAL
+
+<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
+e presencial
 </p>
+
 </div>
 
 <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-<h3 class="text-3xl lg:text-4xl font-black leading-none">
-SUPORTE
+
+<h3 class="text-4xl font-black">
+Suporte
 </h3>
-<p class="text-zinc-500 text-[11px] uppercase tracking-[0.2em] mt-3 leading-relaxed">
-DIÁRIO
+
+<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
+diário
 </p>
+
 </div>
 
 <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-<h3 class="text-3xl lg:text-4xl font-black leading-none">
-RESULTADO
+
+<h3 class="text-4xl font-black">
+Foco
 </h3>
-<p class="text-zinc-500 text-[11px] uppercase tracking-[0.2em] mt-3 leading-relaxed">
-NA PRÁTICA
+
+<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
+em resultado
 </p>
+
 </div>
 
 </div>
@@ -177,15 +212,19 @@ NA PRÁTICA
 
 <!-- RIGHT -->
 
-<div class="relative flex justify-center reveal">
+<div class="hero-image relative flex justify-center reveal">
 
 <div class="absolute w-[380px] h-[380px] bg-orange-500/20 blur-[120px] rounded-full"></div>
+
+<div class="relative bg-[#111111] border border-white/10 rounded-[40px] overflow-hidden max-w-[540px]">
 
 <img
 src="./jean-goncalves.jpg"
 alt="Jean Gonçalves"
-class="relative z-10 rounded-[40px] border border-white/10 object-cover max-h-[780px] shadow-2xl"
+class="w-full h-full object-cover"
 >
+
+</div>
 
 </div>
 
@@ -197,11 +236,9 @@ class="relative z-10 rounded-[40px] border border-white/10 object-cover max-h-[7
 
 <!-- SOBRE -->
 
-<section class="py-32 bg-[#0b0b0b] relative overflow-hidden">
+<section class="py-28 bg-black relative overflow-hidden">
 
-<div class="glow bottom-[-250px] right-[-120px]"></div>
-
-<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="max-w-7xl mx-auto px-6">
 
 <div class="grid lg:grid-cols-2 gap-20 items-center">
 
@@ -210,33 +247,35 @@ class="relative z-10 rounded-[40px] border border-white/10 object-cover max-h-[7
 <img
 src="./jean-about.jpg"
 alt="Jean Gonçalves"
-class="rounded-[40px] border border-white/10 shadow-2xl"
+class="rounded-[36px] border border-white/10 shadow-2xl"
 >
 
 </div>
 
 <div class="reveal">
 
-<span class="uppercase tracking-[0.3em] text-sm text-orange-300 font-semibold">
-SOBRE O ACOMPANHAMENTO
+<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+Quem é Jean Gonçalves
 </span>
 
-<h2 class="text-5xl md:text-6xl font-black leading-[1] tracking-[-0.06em] mt-8 mb-10">
-Um plano criado para encaixar na sua vida.
+<h2 class="text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.06em] mt-8 mb-10">
+
+Resultados reais sem complicação.
+
 </h2>
 
 <div class="space-y-7 text-zinc-400 text-lg leading-relaxed">
 
 <p>
-Jean Gonçalves desenvolveu uma metodologia focada em resultado sustentável, utilizando treinos eficientes e estratégias adaptadas à rotina de cada aluno.
+Jean Gonçalves atua ajudando pessoas a conquistarem mais saúde, estética e performance através de uma metodologia prática e eficiente.
 </p>
 
 <p>
-O objetivo não é apenas transformar estética, mas melhorar disposição, confiança e constância sem depender de extremismos.
+Seu acompanhamento une treino inteligente, suporte próximo e estratégias adaptadas para a rotina real de cada aluno.
 </p>
 
 <p>
-Tudo com acompanhamento próximo, suporte diário e direcionamento claro para gerar evolução real.
+O foco não é criar dependência ou protocolos impossíveis. O objetivo é gerar constância, evolução física e transformação sustentável.
 </p>
 
 </div>
@@ -251,18 +290,20 @@ Tudo com acompanhamento próximo, suporte diário e direcionamento claro para ge
 
 <!-- MÉTODO -->
 
-<section class="py-32 bg-black">
+<section class="py-32 bg-[#070707]">
 
 <div class="max-w-7xl mx-auto px-6">
 
 <div class="text-center max-w-4xl mx-auto reveal">
 
-<span class="uppercase tracking-[0.3em] text-sm text-orange-300 font-semibold">
-O MÉTODO
+<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+O método
 </span>
 
 <h2 class="text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
-Uma estrutura criada para gerar evolução constante.
+
+Uma estratégia feita para encaixar na sua vida.
+
 </h2>
 
 </div>
@@ -271,54 +312,54 @@ Uma estrutura criada para gerar evolução constante.
 
 <!-- CARD -->
 
-<div class="bg-[#0f0f0f] rounded-[36px] border border-white/10 p-10 reveal">
+<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8">
-<i data-lucide="dumbbell" class="w-8 h-8 text-orange-300"></i>
+<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
+🔥
 </div>
 
 <h3 class="text-3xl font-black mb-6">
-Treino Estratégico
+Treino Eficiente
 </h3>
 
 <p class="text-zinc-500 leading-relaxed text-lg">
-Métodos inteligentes para acelerar resultado sem viver horas na academia.
+Treinos ajustados para acelerar resultado sem complicar sua rotina.
 </p>
 
 </div>
 
 <!-- CARD -->
 
-<div class="bg-[#0f0f0f] rounded-[36px] border border-white/10 p-10 reveal">
+<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8">
-<i data-lucide="flame" class="w-8 h-8 text-orange-300"></i>
+<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
+⚡
 </div>
 
 <h3 class="text-3xl font-black mb-6">
-Emagrecimento Real
+Acompanhamento Próximo
 </h3>
 
 <p class="text-zinc-500 leading-relaxed text-lg">
-Estratégias sustentáveis para perder gordura e melhorar definição física.
+Suporte contínuo para corrigir erros, ajustar estratégias e manter constância.
 </p>
 
 </div>
 
 <!-- CARD -->
 
-<div class="bg-[#0f0f0f] rounded-[36px] border border-white/10 p-10 reveal">
+<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8">
-<i data-lucide="message-circle" class="w-8 h-8 text-orange-300"></i>
+<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
+🏆
 </div>
 
 <h3 class="text-3xl font-black mb-6">
-Suporte Diário
+Foco em Resultado
 </h3>
 
 <p class="text-zinc-500 leading-relaxed text-lg">
-Acompanhamento próximo no WhatsApp para manter disciplina e constância.
+Uma metodologia prática para gerar evolução física e melhorar performance.
 </p>
 
 </div>
@@ -329,7 +370,7 @@ Acompanhamento próximo no WhatsApp para manter disciplina e constância.
 
 </section>
 
-<!-- FRASE -->
+<!-- CTA IMPACT -->
 
 <section class="py-40 bg-gradient-to-b from-orange-500 to-orange-600 relative overflow-hidden">
 
@@ -338,46 +379,56 @@ Acompanhamento próximo no WhatsApp para manter disciplina e constância.
 <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
 
 <p class="uppercase tracking-[0.35em] text-sm font-bold text-black/70 mb-10">
-DISCIPLINA • PERFORMANCE • RESULTADO
+Disciplina • Estratégia • Resultado
 </p>
 
 <h2 class="text-5xl md:text-7xl font-black text-black tracking-[-0.06em] leading-[0.95]">
-Seu físico muda quando sua rotina muda.
+
+Seu resultado começa com uma decisão.
+
 </h2>
 
 <p class="text-black/70 text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
-Os melhores resultados não vêm de motivação momentânea. Eles vêm de constância e direção.
+
+Você não precisa de mais um método impossível. Precisa de direção, constância e uma estratégia que funcione na prática.
+
 </p>
 
 </div>
 
 </section>
 
-<!-- CTA -->
+<!-- CTA FINAL -->
 
 <section class="py-32 bg-black relative overflow-hidden">
 
-<div class="glow bottom-[-220px] left-[-120px]"></div>
+<div class="glow bottom-[-200px] right-[-100px]"></div>
 
 <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
 
-<span class="uppercase tracking-[0.3em] text-sm text-orange-300 font-semibold">
-CONSULTORIA PERSONALIZADA
+<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+Consultoria personalizada
 </span>
 
 <h2 class="text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+
 Comece sua transformação agora.
+
 </h2>
 
 <p class="text-zinc-400 text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
-Clique no botão abaixo e fale diretamente com Jean Gonçalves para iniciar seu acompanhamento personalizado.
+
+Clique no botão abaixo e fale diretamente com Jean Gonçalves para iniciar seu acompanhamento.
+
 </p>
 
 <a
 href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
 class="inline-flex mt-14 bg-white text-black px-12 py-6 rounded-2xl font-black text-lg hover:bg-zinc-200 transition-all"
 >
-FALAR COM JEAN
+
+QUERO FALAR COM O JEAN
+
 </a>
 
 </div>
@@ -385,8 +436,6 @@ FALAR COM JEAN
 </section>
 
 <script>
-
-lucide.createIcons();
 
 const reveals = document.querySelectorAll('.reveal');
 
