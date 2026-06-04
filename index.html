@@ -12,452 +12,717 @@
 
 <script>
 tailwind.config = {
-theme: {
-extend: {
-colors: {
-brand: {
-bg: '#050505',
-card: '#0d0d0d',
-orange: '#ff6b00',
-soft: '#141414'
-}
-},
-fontFamily:{
-sans:['Inter','sans-serif']
-}
-}
-}
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          bg: '#050505',
+          card: '#0d0d0d',
+          orange: '#ff6b00',
+          soft: '#141414'
+        }
+      },
+      fontFamily:{
+        sans:['Inter','sans-serif']
+      }
+    }
+  }
 }
 </script>
 
 <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
 
 body{
-background:#050505;
-overflow-x:hidden;
+  background:#050505;
+  overflow-x:hidden;
 }
 
 .grid-bg{
-background-image:
-linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-background-size:40px 40px;
+  background-image:
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:40px 40px;
 }
 
 .glow{
-position:absolute;
-width:500px;
-height:500px;
-border-radius:999px;
-background:rgba(255,107,0,.18);
-filter:blur(120px);
-pointer-events:none;
+  position:absolute;
+  width:480px;
+  height:480px;
+  border-radius:999px;
+  background:rgba(255,107,0,.16);
+  filter:blur(120px);
+  pointer-events:none;
 }
 
 .reveal{
-opacity:0;
-transform:translateY(40px);
-transition:1s ease;
+  opacity:0;
+  transform:translateY(34px);
+  transition:1s ease;
 }
 
 .reveal.active{
-opacity:1;
-transform:translateY(0);
+  opacity:1;
+  transform:translateY(0);
 }
 
 .stroke{
--webkit-text-stroke:1px rgba(255,255,255,.08);
-color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.08);
+  color:transparent;
+}
+
+.section-title{
+  letter-spacing:-0.06em;
+}
+
+.card-hover{
+  transition:.35s ease;
+}
+
+.card-hover:hover{
+  transform:translateY(-8px);
+  border-color:rgba(255,107,0,.35);
+  background:rgba(255,255,255,.045);
+}
+
+.orange-line{
+  width:56px;
+  height:2px;
+  background:#ff6b00;
+}
+
+.soft-border{
+  border:1px solid rgba(255,255,255,.10);
 }
 
 @media(max-width:1024px){
+  .hero-grid{
+    grid-template-columns:1fr !important;
+    gap:44px !important;
+  }
 
-.hero-grid{
-grid-template-columns:1fr !important;
-gap:60px !important;
-}
+  .hero-title{
+    font-size:58px !important;
+    line-height:0.95 !important;
+    letter-spacing:-0.065em !important;
+  }
 
-.hero-title{
-font-size:56px !important;
-line-height:0.95 !important;
-}
+  .hero-content{
+    text-align:center;
+  }
 
-.hero-image{
-max-width:520px;
-margin:auto;
-}
+  .hero-badge{
+    justify-content:center;
+  }
 
+  .hero-actions{
+    justify-content:center;
+  }
+
+  .hero-image{
+    max-width:430px;
+    margin:auto;
+    order:-1;
+  }
+
+  .desktop-nav{
+    display:none;
+  }
 }
 
 @media(max-width:640px){
+  .hero-title{
+    font-size:42px !important;
+    line-height:.98 !important;
+  }
 
-.hero-title{
-font-size:42px !important;
+  .stats-grid{
+    grid-template-columns:1fr 1fr !important;
+  }
+
+  .mobile-full{
+    width:100%;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .mobile-title{
+    font-size:42px !important;
+  }
+
+  .hero-image{
+    max-width:330px;
+  }
+
+  .floating-card{
+    position:relative !important;
+    right:auto !important;
+    bottom:auto !important;
+    margin:-24px auto 0;
+    max-width:280px;
+  }
 }
-
-.stats-grid{
-grid-template-columns:1fr 1fr !important;
-}
-
-}
-
 </style>
 
 </head>
 
 <body class="font-sans text-white">
 
+<!-- HEADER -->
+<header class="absolute top-0 left-0 w-full z-30 py-6">
+  <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-8">
+    <a href="#" class="font-black text-xl tracking-[-0.04em]">
+      Jean<span class="text-orange-500">.</span>Gonçalves
+    </a>
+
+    <nav class="desktop-nav flex items-center gap-8 text-sm text-zinc-400 font-semibold">
+      <a href="#para-quem" class="hover:text-orange-400 transition">Para quem é</a>
+      <a href="#metodo" class="hover:text-orange-400 transition">Método</a>
+      <a href="#sobre" class="hover:text-orange-400 transition">Sobre</a>
+      <a href="#duvidas" class="hover:text-orange-400 transition">Dúvidas</a>
+    </nav>
+
+    <a
+      href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
+      class="hidden sm:inline-flex border border-orange-500/30 text-orange-400 px-5 py-3 rounded-full text-xs font-black uppercase tracking-[0.16em] hover:bg-orange-500 hover:text-white transition"
+    >
+      Começar
+    </a>
+  </div>
+</header>
+
 <!-- HERO -->
+<section class="relative min-h-screen flex items-center overflow-hidden grid-bg pt-28 pb-16">
 
-<section class="relative min-h-screen flex items-center overflow-hidden grid-bg">
+  <div class="glow top-[-180px] left-[-120px]"></div>
+  <div class="glow bottom-[-240px] right-[-180px] opacity-60"></div>
 
-<div class="glow top-[-180px] left-[-120px]"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10 w-full">
 
-<div class="max-w-7xl mx-auto px-6 py-24 relative z-10 w-full">
+    <div class="hero-grid grid lg:grid-cols-[1.05fr_.95fr] gap-16 items-center">
 
-<div class="hero-grid grid lg:grid-cols-[1.05fr_.95fr] gap-20 items-center">
+      <!-- LEFT -->
+      <div class="hero-content reveal">
 
-<!-- LEFT -->
+        <div class="hero-badge flex items-center gap-4 mb-7">
+          <div class="orange-line"></div>
+          <span class="uppercase tracking-[0.25em] text-xs text-orange-400 font-bold">
+            Treino • Resultado • Performance
+          </span>
+        </div>
 
-<div class="reveal">
+        <h1 class="hero-title text-6xl md:text-7xl xl:text-8xl font-black leading-[0.88] tracking-[-0.075em] max-w-5xl">
+          Treine com estratégia. Evolua com constância.
+        </h1>
 
-<div class="flex items-center gap-4 mb-8">
+        <p class="text-zinc-400 text-lg md:text-xl leading-relaxed mt-8 max-w-2xl">
+          Acompanhamento personalizado para quem quer transformar o corpo com treino inteligente, suporte próximo e um plano que cabe na rotina.
+        </p>
 
-<div class="w-14 h-[2px] bg-orange-500"></div>
+        <div class="hero-actions flex flex-wrap gap-4 mt-10">
+          <a
+            href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
+            class="mobile-full inline-flex bg-orange-500 hover:bg-orange-400 transition-all duration-300 text-white px-9 py-5 rounded-2xl font-black text-base shadow-[0_20px_60px_rgba(255,107,0,.35)]"
+          >
+            QUERO COMEÇAR AGORA
+          </a>
 
-<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
-Treino • Resultado • Performance
-</span>
+          <a
+            href="#metodo"
+            class="mobile-full inline-flex bg-white/[0.04] border border-white/10 hover:border-orange-500/40 transition-all duration-300 text-white px-9 py-5 rounded-2xl font-black text-base"
+          >
+            VER COMO FUNCIONA
+          </a>
+        </div>
 
-</div>
+        <!-- STATS -->
+        <div class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
 
-<h1 class="hero-title text-6xl md:text-7xl xl:text-8xl font-black leading-[0.88] tracking-[-0.07em] max-w-5xl">
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-5 backdrop-blur-xl">
+            <h3 class="text-3xl font-black">100%</h3>
+            <p class="text-zinc-500 text-xs uppercase tracking-[0.18em] mt-3">Personalizado</p>
+          </div>
 
-Transforme seu corpo com um método simples, eficiente e sustentável.
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-5 backdrop-blur-xl">
+            <h3 class="text-3xl font-black">Online</h3>
+            <p class="text-zinc-500 text-xs uppercase tracking-[0.18em] mt-3">e presencial</p>
+          </div>
 
-</h1>
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-5 backdrop-blur-xl">
+            <h3 class="text-3xl font-black">Suporte</h3>
+            <p class="text-zinc-500 text-xs uppercase tracking-[0.18em] mt-3">próximo</p>
+          </div>
 
-<p class="text-zinc-400 text-xl leading-relaxed mt-10 max-w-2xl">
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-5 backdrop-blur-xl">
+            <h3 class="text-3xl font-black">Foco</h3>
+            <p class="text-zinc-500 text-xs uppercase tracking-[0.18em] mt-3">em evolução</p>
+          </div>
 
-Treinos inteligentes, acompanhamento próximo e estratégias práticas para conquistar resultados reais sem depender de protocolos impossíveis.
+        </div>
 
-</p>
+      </div>
 
-<div class="flex flex-wrap gap-5 mt-12">
+      <!-- RIGHT -->
+      <div class="hero-image relative flex justify-center reveal">
 
-<a
-href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
-class="bg-orange-500 hover:bg-orange-400 transition-all duration-300 text-white px-10 py-5 rounded-2xl font-black text-lg shadow-[0_20px_60px_rgba(255,107,0,.35)]"
->
-QUERO COMEÇAR AGORA
-</a>
+        <div class="absolute w-[360px] h-[360px] bg-orange-500/20 blur-[120px] rounded-full"></div>
 
-</div>
+        <div class="relative bg-[#111111] border border-white/10 rounded-[38px] overflow-hidden max-w-[500px] shadow-2xl">
+          <img
+            src="./jean-goncalves.jpg"
+            alt="Jean Gonçalves"
+            class="w-full h-full object-cover"
+          >
+        </div>
 
-<!-- STATS -->
+        <div class="floating-card absolute right-[-10px] bottom-8 bg-black/75 backdrop-blur-xl border border-white/10 rounded-3xl p-5 max-w-[250px]">
+          <p class="text-orange-400 font-black text-2xl">Plano real</p>
+          <p class="text-zinc-400 text-sm mt-2 leading-relaxed">
+            Treino pensado para sua rotina, nível e objetivo.
+          </p>
+        </div>
 
-<div class="stats-grid grid grid-cols-2 md:grid-cols-4 gap-5 mt-16">
+      </div>
 
-<div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
+    </div>
 
-<h3 class="text-4xl font-black">
-100%
-</h3>
-
-<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
-Personalizado
-</p>
-
-</div>
-
-<div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-
-<h3 class="text-4xl font-black">
-Online
-</h3>
-
-<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
-e presencial
-</p>
-
-</div>
-
-<div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-
-<h3 class="text-4xl font-black">
-Suporte
-</h3>
-
-<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
-diário
-</p>
-
-</div>
-
-<div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6 backdrop-blur-xl">
-
-<h3 class="text-4xl font-black">
-Foco
-</h3>
-
-<p class="text-zinc-500 text-sm uppercase tracking-[0.2em] mt-3">
-em resultado
-</p>
-
-</div>
-
-</div>
-
-</div>
-
-<!-- RIGHT -->
-
-<div class="hero-image relative flex justify-center reveal">
-
-<div class="absolute w-[380px] h-[380px] bg-orange-500/20 blur-[120px] rounded-full"></div>
-
-<div class="relative bg-[#111111] border border-white/10 rounded-[40px] overflow-hidden max-w-[540px]">
-
-<img
-src="./jean-goncalves.jpg"
-alt="Jean Gonçalves"
-class="w-full h-full object-cover"
->
-
-</div>
-
-</div>
-
-</div>
-
-</div>
+  </div>
 
 </section>
 
-<!-- SOBRE -->
+<!-- PARA QUEM É -->
+<section id="para-quem" class="py-24 bg-black relative overflow-hidden">
 
-<section class="py-28 bg-black relative overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6">
 
-<div class="max-w-7xl mx-auto px-6">
+    <div class="max-w-4xl mx-auto text-center reveal">
+      <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+        Para quem é
+      </span>
 
-<div class="grid lg:grid-cols-2 gap-20 items-center">
+      <h2 class="mobile-title text-5xl md:text-7xl font-black section-title mt-7 leading-[0.95]">
+        Para quem quer resultado sem depender de motivação.
+      </h2>
 
-<div class="reveal">
+      <p class="text-zinc-400 text-lg leading-relaxed mt-7 max-w-2xl mx-auto">
+        Um acompanhamento para quem precisa de direção, clareza e constância para evoluir.
+      </p>
+    </div>
 
-<img
-src="./jean-about.jpg"
-alt="Jean Gonçalves"
-class="rounded-[36px] border border-white/10 shadow-2xl"
->
+    <div class="grid md:grid-cols-3 gap-7 mt-16">
 
-</div>
+      <div class="card-hover bg-brand-card rounded-[32px] border border-white/10 p-8 reveal">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">💪</div>
+        <h3 class="text-2xl font-black mb-4">Quer ganhar massa</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Para quem busca mais força, volume e estética com treino bem estruturado.
+        </p>
+      </div>
 
-<div class="reveal">
+      <div class="card-hover bg-brand-card rounded-[32px] border border-white/10 p-8 reveal">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">🔥</div>
+        <h3 class="text-2xl font-black mb-4">Quer reduzir gordura</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Para quem quer secar com estratégia, sem entrar em métodos impossíveis.
+        </p>
+      </div>
 
-<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
-Quem é Jean Gonçalves
-</span>
+      <div class="card-hover bg-brand-card rounded-[32px] border border-white/10 p-8 reveal">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">⚡</div>
+        <h3 class="text-2xl font-black mb-4">Quer sair da estagnação</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Para quem já treina, mas sente que precisa de ajuste e acompanhamento.
+        </p>
+      </div>
 
-<h2 class="text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.06em] mt-8 mb-10">
+    </div>
 
-Resultados reais sem complicação.
+  </div>
 
-</h2>
+</section>
 
-<div class="space-y-7 text-zinc-400 text-lg leading-relaxed">
+<!-- QUEBRA DE OBJEÇÕES -->
+<section class="py-24 bg-[#070707] relative overflow-hidden grid-bg">
 
-<p>
-Jean Gonçalves atua ajudando pessoas a conquistarem mais saúde, estética e performance através de uma metodologia prática e eficiente.
-</p>
+  <div class="glow top-[-220px] right-[-160px] opacity-50"></div>
 
-<p>
-Seu acompanhamento une treino inteligente, suporte próximo e estratégias adaptadas para a rotina real de cada aluno.
-</p>
+  <div class="max-w-7xl mx-auto px-6">
 
-<p>
-O foco não é criar dependência ou protocolos impossíveis. O objetivo é gerar constância, evolução física e transformação sustentável.
-</p>
+    <div class="grid lg:grid-cols-2 gap-14 items-center">
 
-</div>
+      <div class="reveal">
+        <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+          O que trava seu resultado
+        </span>
 
-</div>
+        <h2 class="mobile-title text-5xl md:text-7xl font-black section-title mt-7 leading-[0.95]">
+          O problema não é falta de esforço.
+        </h2>
 
-</div>
+        <p class="text-zinc-400 text-lg leading-relaxed mt-7 max-w-2xl">
+          Muitas pessoas treinam, tentam melhorar a alimentação e mesmo assim não evoluem porque estão seguindo um plano sem direção.
+        </p>
 
-</div>
+        <div class="mt-9 space-y-4 text-zinc-300">
+          <p><span class="text-orange-400 font-black">✓</span> Treino aleatório gera cansaço, não necessariamente evolução.</p>
+          <p><span class="text-orange-400 font-black">✓</span> Dietas extremas quebram a constância.</p>
+          <p><span class="text-orange-400 font-black">✓</span> Sem acompanhamento, o corpo estagna e você perde clareza.</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 reveal">
+
+        <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+          <h3 class="font-black text-xl mb-3">“Não tenho tempo”</h3>
+          <p class="text-zinc-500 leading-relaxed">
+            O plano precisa ser eficiente e encaixar na sua rotina.
+          </p>
+        </div>
+
+        <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+          <h3 class="font-black text-xl mb-3">“Já tentei antes”</h3>
+          <p class="text-zinc-500 leading-relaxed">
+            Agora o foco é ter método, suporte e ajustes.
+          </p>
+        </div>
+
+        <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+          <h3 class="font-black text-xl mb-3">“Não quero dieta impossível”</h3>
+          <p class="text-zinc-500 leading-relaxed">
+            O processo precisa ser prático e sustentável.
+          </p>
+        </div>
+
+        <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+          <h3 class="font-black text-xl mb-3">“Não sei começar”</h3>
+          <p class="text-zinc-500 leading-relaxed">
+            O primeiro passo é entender seu objetivo e seu nível atual.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
 <!-- MÉTODO -->
+<section id="metodo" class="py-28 bg-black">
 
-<section class="py-32 bg-[#070707]">
+  <div class="max-w-7xl mx-auto px-6">
 
-<div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-4xl mx-auto reveal">
 
-<div class="text-center max-w-4xl mx-auto reveal">
+      <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+        O método
+      </span>
 
-<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
-O método
-</span>
+      <h2 class="mobile-title text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+        Uma estratégia feita para encaixar na sua vida.
+      </h2>
 
-<h2 class="text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+      <p class="text-zinc-400 text-lg leading-relaxed mt-7 max-w-2xl mx-auto">
+        Sem protocolo genérico. A construção acontece em etapas simples e ajustáveis.
+      </p>
 
-Uma estratégia feita para encaixar na sua vida.
+    </div>
 
-</h2>
+    <div class="grid lg:grid-cols-4 gap-6 mt-18 md:mt-20">
 
-</div>
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <span class="text-orange-400 text-4xl font-black">01</span>
+        <h3 class="text-2xl font-black mt-6 mb-4">Avaliação</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Entendimento da rotina, objetivo, nível atual e dificuldades.
+        </p>
+      </div>
 
-<div class="grid lg:grid-cols-3 gap-8 mt-24">
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <span class="text-orange-400 text-4xl font-black">02</span>
+        <h3 class="text-2xl font-black mt-6 mb-4">Plano</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Treino e estratégia alinhados ao que você consegue executar.
+        </p>
+      </div>
 
-<!-- CARD -->
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <span class="text-orange-400 text-4xl font-black">03</span>
+        <h3 class="text-2xl font-black mt-6 mb-4">Execução</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Clareza sobre o que fazer, como fazer e como manter constância.
+        </p>
+      </div>
 
-<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <span class="text-orange-400 text-4xl font-black">04</span>
+        <h3 class="text-2xl font-black mt-6 mb-4">Ajustes</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Correções no caminho para evitar estagnação e manter evolução.
+        </p>
+      </div>
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
-🔥
-</div>
+    </div>
 
-<h3 class="text-3xl font-black mb-6">
-Treino Eficiente
-</h3>
+  </div>
 
-<p class="text-zinc-500 leading-relaxed text-lg">
-Treinos ajustados para acelerar resultado sem complicar sua rotina.
-</p>
+</section>
 
-</div>
+<!-- SOBRE -->
+<section id="sobre" class="py-28 bg-[#070707] relative overflow-hidden">
 
-<!-- CARD -->
+  <div class="glow bottom-[-220px] left-[-180px] opacity-50"></div>
 
-<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
-⚡
-</div>
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
 
-<h3 class="text-3xl font-black mb-6">
-Acompanhamento Próximo
-</h3>
+      <div class="reveal">
+        <img
+          src="./jean-about.jpg"
+          alt="Jean Gonçalves"
+          class="rounded-[36px] border border-white/10 shadow-2xl w-full max-w-[540px]"
+        >
+      </div>
 
-<p class="text-zinc-500 leading-relaxed text-lg">
-Suporte contínuo para corrigir erros, ajustar estratégias e manter constância.
-</p>
+      <div class="reveal">
 
-</div>
+        <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+          Quem é Jean Gonçalves
+        </span>
 
-<!-- CARD -->
+        <h2 class="mobile-title text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.06em] mt-8 mb-8">
+          Resultado real com treino simples, claro e bem direcionado.
+        </h2>
 
-<div class="bg-brand-card rounded-[36px] border border-white/10 p-10 reveal">
+        <div class="space-y-5 text-zinc-400 text-lg leading-relaxed">
+          <p>
+            Jean Gonçalves ajuda pessoas a conquistarem mais saúde, estética e performance através de um acompanhamento prático e personalizado.
+          </p>
 
-<div class="w-16 h-16 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-8 text-3xl">
-🏆
-</div>
+          <p>
+            A proposta é tirar o aluno do improviso e entregar direção para treinar melhor, manter constância e evoluir com segurança.
+          </p>
+        </div>
 
-<h3 class="text-3xl font-black mb-6">
-Foco em Resultado
-</h3>
+        <div class="grid sm:grid-cols-2 gap-4 mt-9">
 
-<p class="text-zinc-500 leading-relaxed text-lg">
-Uma metodologia prática para gerar evolução física e melhorar performance.
-</p>
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+            <h3 class="text-orange-400 font-black text-2xl">Treino</h3>
+            <p class="text-zinc-500 mt-2">Estruturado para evolução.</p>
+          </div>
 
-</div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+            <h3 class="text-orange-400 font-black text-2xl">Suporte</h3>
+            <p class="text-zinc-500 mt-2">Acompanhamento próximo.</p>
+          </div>
 
-</div>
+        </div>
 
-</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="py-28 bg-black relative overflow-hidden">
+
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="text-center max-w-4xl mx-auto reveal">
+      <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+        O que você recebe
+      </span>
+
+      <h2 class="mobile-title text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+        Menos dúvida. Mais direção.
+      </h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7 mt-16">
+
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">📋</div>
+        <h3 class="text-2xl font-black mb-4">Plano personalizado</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Estratégia construída de acordo com sua rotina e objetivo.
+        </p>
+      </div>
+
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">📈</div>
+        <h3 class="text-2xl font-black mb-4">Evolução acompanhada</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Ajustes no processo para manter progresso e evitar estagnação.
+        </p>
+      </div>
+
+      <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
+        <div class="w-14 h-14 rounded-2xl bg-orange-500/10 flex items-center justify-center mb-7 text-2xl">🎯</div>
+        <h3 class="text-2xl font-black mb-4">Foco no resultado</h3>
+        <p class="text-zinc-500 leading-relaxed">
+          Treinos e condutas pensados para gerar consistência na prática.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
 <!-- CTA IMPACT -->
+<section class="py-28 bg-gradient-to-b from-orange-500 to-orange-600 relative overflow-hidden">
 
-<section class="py-40 bg-gradient-to-b from-orange-500 to-orange-600 relative overflow-hidden">
+  <div class="absolute inset-0 bg-black/10"></div>
 
-<div class="absolute inset-0 bg-black/10"></div>
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
 
-<div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
+    <p class="uppercase tracking-[0.35em] text-xs font-bold text-black/70 mb-8">
+      Disciplina • Estratégia • Resultado
+    </p>
 
-<p class="uppercase tracking-[0.35em] text-sm font-bold text-black/70 mb-10">
-Disciplina • Estratégia • Resultado
-</p>
+    <h2 class="mobile-title text-5xl md:text-7xl font-black text-black tracking-[-0.06em] leading-[0.95]">
+      O corpo muda quando o plano fica claro.
+    </h2>
 
-<h2 class="text-5xl md:text-7xl font-black text-black tracking-[-0.06em] leading-[0.95]">
+    <p class="text-black/70 text-lg md:text-xl leading-relaxed mt-8 max-w-3xl mx-auto">
+      Você não precisa de mais uma tentativa. Precisa de uma estratégia que funcione na prática.
+    </p>
 
-Seu resultado começa com uma decisão.
+  </div>
 
-</h2>
+</section>
 
-<p class="text-black/70 text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
+<!-- FAQ -->
+<section id="duvidas" class="py-24 bg-black relative overflow-hidden">
 
-Você não precisa de mais um método impossível. Precisa de direção, constância e uma estratégia que funcione na prática.
+  <div class="max-w-4xl mx-auto px-6">
 
-</p>
+    <div class="text-center reveal">
+      <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+        Dúvidas frequentes
+      </span>
 
-</div>
+      <h2 class="mobile-title text-5xl md:text-6xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+        Antes de começar
+      </h2>
+    </div>
+
+    <div class="mt-14 space-y-4 reveal">
+
+      <details class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+        <summary class="cursor-pointer font-black text-lg">O treino é personalizado?</summary>
+        <p class="text-zinc-500 leading-relaxed mt-4">
+          Sim. O plano considera sua rotina, objetivo, nível atual e disponibilidade.
+        </p>
+      </details>
+
+      <details class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+        <summary class="cursor-pointer font-black text-lg">Serve para iniciantes?</summary>
+        <p class="text-zinc-500 leading-relaxed mt-4">
+          Sim. O acompanhamento pode ser ajustado para quem está começando ou já treina.
+        </p>
+      </details>
+
+      <details class="bg-white/[0.03] border border-white/10 rounded-3xl p-6">
+        <summary class="cursor-pointer font-black text-lg">Como faço para começar?</summary>
+        <p class="text-zinc-500 leading-relaxed mt-4">
+          Clique no botão de WhatsApp e fale diretamente com Jean para receber as orientações.
+        </p>
+      </details>
+
+    </div>
+
+  </div>
 
 </section>
 
 <!-- CTA FINAL -->
+<section class="py-28 bg-[#070707] relative overflow-hidden grid-bg">
 
-<section class="py-32 bg-black relative overflow-hidden">
+  <div class="glow bottom-[-200px] right-[-100px]"></div>
 
-<div class="glow bottom-[-200px] right-[-100px]"></div>
+  <div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
 
-<div class="max-w-5xl mx-auto px-6 text-center relative z-10 reveal">
+    <span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
+      Consultoria personalizada
+    </span>
 
-<span class="uppercase tracking-[0.28em] text-sm text-orange-400 font-bold">
-Consultoria personalizada
-</span>
+    <h2 class="mobile-title text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+      Comece sua transformação agora.
+    </h2>
 
-<h2 class="text-5xl md:text-7xl font-black tracking-[-0.06em] mt-8 leading-[0.95]">
+    <p class="text-zinc-400 text-lg md:text-xl leading-relaxed mt-8 max-w-3xl mx-auto">
+      Fale diretamente pelo WhatsApp e entenda como iniciar seu acompanhamento.
+    </p>
 
-Comece sua transformação agora.
+    <a
+      href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
+      class="inline-flex mt-12 bg-white text-black px-11 py-6 rounded-2xl font-black text-base hover:bg-zinc-200 transition-all"
+    >
+      QUERO FALAR COM O JEAN
+    </a>
 
-</h2>
-
-<p class="text-zinc-400 text-xl leading-relaxed mt-10 max-w-3xl mx-auto">
-
-Clique no botão abaixo e fale diretamente com Jean Gonçalves para iniciar seu acompanhamento.
-
-</p>
-
-<a
-href="https://api.whatsapp.com/message/F7JBYSASMKEOK1?autoload=1&app_absent=0&utm_source=ig"
-class="inline-flex mt-14 bg-white text-black px-12 py-6 rounded-2xl font-black text-lg hover:bg-zinc-200 transition-all"
->
-
-QUERO FALAR COM O JEAN
-
-</a>
-
-</div>
+  </div>
 
 </section>
 
-<script>
+<!-- FOOTER -->
+<footer class="bg-black border-t border-white/10 py-10">
 
+  <div class="max-w-7xl mx-auto px-6">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+
+      <div>
+        <p class="font-black text-xl tracking-[-0.04em]">
+          Jean<span class="text-orange-500">.</span>Gonçalves
+        </p>
+        <p class="text-zinc-500 text-sm mt-2">
+          Personal Trainer • Treino personalizado • Performance
+        </p>
+      </div>
+
+      <div class="text-zinc-600 text-sm">
+        <p>© 2026 Jean Gonçalves. Todos os direitos reservados.</p>
+        <p class="mt-1 uppercase tracking-[0.18em]">Feito por <span class="text-zinc-300 font-black">DORYAN</span></p>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<script>
 const reveals = document.querySelectorAll('.reveal');
 
 function revealOnScroll(){
+  reveals.forEach((element)=>{
+    const windowHeight = window.innerHeight;
+    const elementTop = element.getBoundingClientRect().top;
 
-reveals.forEach((element)=>{
-
-const windowHeight = window.innerHeight;
-const elementTop = element.getBoundingClientRect().top;
-
-if(elementTop < windowHeight - 80){
-element.classList.add('active');
-}
-
-});
-
+    if(elementTop < windowHeight - 80){
+      element.classList.add('active');
+    }
+  });
 }
 
 window.addEventListener('scroll', revealOnScroll);
-
 revealOnScroll();
-
 </script>
 
 </body>
