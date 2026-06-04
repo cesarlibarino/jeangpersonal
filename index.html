@@ -74,15 +74,6 @@ body{
   transform:translateY(0);
 }
 
-.stroke{
-  -webkit-text-stroke:1px rgba(255,255,255,.08);
-  color:transparent;
-}
-
-.section-title{
-  letter-spacing:-0.06em;
-}
-
 .card-hover{
   transition:.35s ease;
 }
@@ -99,18 +90,18 @@ body{
   background:#ff6b00;
 }
 
-.soft-border{
-  border:1px solid rgba(255,255,255,.10);
+.section-title{
+  letter-spacing:-0.06em;
 }
 
 @media(max-width:1024px){
   .hero-grid{
     grid-template-columns:1fr !important;
-    gap:44px !important;
+    gap:38px !important;
   }
 
   .hero-title{
-    font-size:58px !important;
+    font-size:56px !important;
     line-height:0.95 !important;
     letter-spacing:-0.065em !important;
   }
@@ -131,6 +122,30 @@ body{
     max-width:430px;
     margin:auto;
     order:-1;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .hero-photo-box{
+    max-width:360px !important;
+    border-radius:30px !important;
+  }
+
+  .floating-card{
+    position:relative !important;
+    right:auto !important;
+    bottom:auto !important;
+    left:auto !important;
+    margin:-14px auto 0 !important;
+    max-width:320px !important;
+    width:92%;
+    text-align:center;
+    padding:18px !important;
+    z-index:5;
+  }
+
+  .floating-card p:first-child{
+    font-size:22px !important;
   }
 
   .desktop-nav{
@@ -140,8 +155,12 @@ body{
 
 @media(max-width:640px){
   .hero-title{
-    font-size:42px !important;
-    line-height:.98 !important;
+    font-size:38px !important;
+    line-height:1 !important;
+  }
+
+  .hero-subtitle{
+    font-size:15px !important;
   }
 
   .stats-grid{
@@ -155,19 +174,31 @@ body{
   }
 
   .mobile-title{
-    font-size:42px !important;
+    font-size:38px !important;
   }
 
   .hero-image{
     max-width:330px;
   }
 
+  .hero-photo-box{
+    max-width:260px !important;
+    border-radius:26px !important;
+  }
+
   .floating-card{
-    position:relative !important;
-    right:auto !important;
-    bottom:auto !important;
-    margin:-24px auto 0;
-    max-width:280px;
+    max-width:260px !important;
+    margin:-10px auto 0 !important;
+    padding:16px !important;
+  }
+
+  .floating-card p:first-child{
+    font-size:20px !important;
+  }
+
+  .floating-card p:last-child{
+    font-size:13px !important;
+    line-height:1.45 !important;
   }
 }
 </style>
@@ -177,9 +208,9 @@ body{
 <body class="font-sans text-white">
 
 <!-- HEADER -->
-<header class="absolute top-0 left-0 w-full z-30 py-6">
+<header class="absolute top-0 left-0 w-full z-30 py-5">
   <div class="max-w-7xl mx-auto px-6 flex items-center justify-between gap-8">
-    <a href="#" class="font-black text-xl tracking-[-0.04em]">
+    <a href="#" class="font-black text-lg tracking-[-0.04em]">
       Jean<span class="text-orange-500">.</span>Gonçalves
     </a>
 
@@ -200,7 +231,7 @@ body{
 </header>
 
 <!-- HERO -->
-<section class="relative min-h-screen flex items-center overflow-hidden grid-bg pt-28 pb-16">
+<section class="relative min-h-screen flex items-center overflow-hidden grid-bg pt-24 pb-14">
 
   <div class="glow top-[-180px] left-[-120px]"></div>
   <div class="glow bottom-[-240px] right-[-180px] opacity-60"></div>
@@ -223,7 +254,7 @@ body{
           Treine com estratégia. Evolua com constância.
         </h1>
 
-        <p class="text-zinc-400 text-lg md:text-xl leading-relaxed mt-8 max-w-2xl">
+        <p class="hero-subtitle text-zinc-400 text-lg md:text-xl leading-relaxed mt-8 max-w-2xl">
           Acompanhamento personalizado para quem quer transformar o corpo com treino inteligente, suporte próximo e um plano que cabe na rotina.
         </p>
 
@@ -275,7 +306,7 @@ body{
 
         <div class="absolute w-[360px] h-[360px] bg-orange-500/20 blur-[120px] rounded-full"></div>
 
-        <div class="relative bg-[#111111] border border-white/10 rounded-[38px] overflow-hidden max-w-[500px] shadow-2xl">
+        <div class="hero-photo-box relative bg-[#111111] border border-white/10 rounded-[38px] overflow-hidden max-w-[500px] shadow-2xl">
           <img
             src="./jean-goncalves.jpg"
             alt="Jean Gonçalves"
@@ -437,7 +468,7 @@ body{
 
     </div>
 
-    <div class="grid lg:grid-cols-4 gap-6 mt-18 md:mt-20">
+    <div class="grid lg:grid-cols-4 gap-6 mt-20">
 
       <div class="bg-brand-card rounded-[32px] border border-white/10 p-8 reveal card-hover">
         <span class="text-orange-400 text-4xl font-black">01</span>
